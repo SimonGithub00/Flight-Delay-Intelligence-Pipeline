@@ -1,0 +1,2711 @@
+{
+  "datasets": [
+    {
+      "name": "f95993a2",
+      "displayName": "network_carrier_reliability_scorecard",
+      "config": {
+        "version": "1.1",
+        "source": "SELECT\r\n  fl_date,\r\n  week_start,\r\n  origin,\r\n  dest,\r\n  origin_city_name,\r\n  dest_city_name,\r\n  origin_state_nm,\r\n  op_unique_carrier AS carrier,\r\n  distance_band,\r\n  distance_miles,\r\n  cancelled,\r\n  departed_flag,\r\n  completed_flag,\r\n  on_time_departure_flag,\r\n  dep_delayed_15plus_flag,\r\n  on_time_arrival_flag,\r\n  dep_delay,\r\n  arr_delay,\r\n  taxi_out,\r\n  air_time\r\nFROM workspace.default.vw_dashboard_flights",
+        "dimensions": [
+          {
+            "name": "fl_date",
+            "expr": "source.fl_date",
+            "displayName": "Fl Date"
+          },
+          {
+            "name": "week_start",
+            "expr": "source.week_start",
+            "displayName": "Week Start"
+          },
+          {
+            "name": "origin",
+            "expr": "source.origin",
+            "displayName": "Origin"
+          },
+          {
+            "name": "dest",
+            "expr": "source.dest",
+            "displayName": "Dest"
+          },
+          {
+            "name": "origin_city_name",
+            "expr": "source.origin_city_name",
+            "displayName": "Origin City Name"
+          },
+          {
+            "name": "dest_city_name",
+            "expr": "source.dest_city_name",
+            "displayName": "Dest City Name"
+          },
+          {
+            "name": "origin_state_nm",
+            "expr": "source.origin_state_nm",
+            "displayName": "Origin State Nm"
+          },
+          {
+            "name": "carrier",
+            "expr": "source.carrier",
+            "displayName": "Carrier"
+          },
+          {
+            "name": "distance_band",
+            "expr": "source.distance_band",
+            "displayName": "Distance Band"
+          },
+          {
+            "name": "distance_miles",
+            "expr": "source.distance_miles",
+            "displayName": "Distance Miles"
+          },
+          {
+            "name": "cancelled",
+            "expr": "source.cancelled",
+            "displayName": "Cancelled"
+          },
+          {
+            "name": "departed_flag",
+            "expr": "source.departed_flag",
+            "displayName": "Departed Flag"
+          },
+          {
+            "name": "completed_flag",
+            "expr": "source.completed_flag",
+            "displayName": "Completed Flag"
+          },
+          {
+            "name": "on_time_departure_flag",
+            "expr": "source.on_time_departure_flag",
+            "displayName": "On Time Departure Flag"
+          },
+          {
+            "name": "dep_delayed_15plus_flag",
+            "expr": "source.dep_delayed_15plus_flag",
+            "displayName": "Dep Delayed 15 Plus Flag"
+          },
+          {
+            "name": "on_time_arrival_flag",
+            "expr": "source.on_time_arrival_flag",
+            "displayName": "On Time Arrival Flag"
+          },
+          {
+            "name": "dep_delay",
+            "expr": "source.dep_delay",
+            "displayName": "Dep Delay"
+          },
+          {
+            "name": "arr_delay",
+            "expr": "source.arr_delay",
+            "displayName": "Arr Delay"
+          },
+          {
+            "name": "taxi_out",
+            "expr": "source.taxi_out",
+            "displayName": "Taxi Out"
+          },
+          {
+            "name": "air_time",
+            "expr": "source.air_time",
+            "displayName": "Air Time"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          },
+          {
+            "name": "cancelled_count",
+            "expr": "SUM(source.cancelled)",
+            "displayName": "Cancelled Departures",
+            "comment": "Total number of cancelled flights"
+          },
+          {
+            "name": "departed_count",
+            "expr": "SUM(source.departed_flag)",
+            "displayName": "Operated Departures",
+            "comment": "Total number of flights that departed"
+          },
+          {
+            "name": "on_time_departure_count",
+            "expr": "SUM(source.on_time_departure_flag)",
+            "displayName": "On-time Departures",
+            "comment": "Total number of on-time departures"
+          },
+          {
+            "displayName": "Cancellation Rate %",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            },
+            "name": "cancellation_rate_pct",
+            "expr": "100.0 * SUM(source.cancelled) / COUNT(*)",
+            "comment": "Percentage of flights that were cancelled"
+          },
+          {
+            "displayName": "Avg Departure Delay Min",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            },
+            "name": "avg_dep_delay_min",
+            "expr": "AVG(CASE WHEN source.departed_flag = 1 THEN source.dep_delay END)",
+            "comment": "Average departure delay for flights that departed"
+          },
+          {
+            "displayName": "Avg Taxi-Out Min",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            },
+            "name": "avg_taxi_out_min",
+            "expr": "AVG(CASE WHEN source.departed_flag = 1 THEN source.taxi_out END)",
+            "comment": "Average taxi-out time for flights that departed"
+          },
+          {
+            "displayName": "On-Time Departure %",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            },
+            "name": "on_time_departure_pct",
+            "expr": "100.0 * SUM(source.on_time_departure_flag) / SUM(source.departed_flag)",
+            "comment": "Percentage of departed flights that were on-time"
+          },
+          {
+            "displayName": "Avg Distance Miles",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 0.0
+              }
+            },
+            "name": "avg_distance_miles",
+            "expr": "AVG(source.distance_miles)",
+            "comment": "Average flight distance in miles"
+          }
+        ]
+      }
+    },
+    {
+      "name": "c794b067",
+      "displayName": "network_flight_metric_source",
+      "config": {
+        "version": "1.1",
+        "source": "SELECT\r\n  f.fl_date,\r\n  f.week_start,\r\n  f.origin,\r\n  f.dest,\r\n  f.origin_city_name,\r\n  f.dest_city_name,\r\n  f.op_unique_carrier AS carrier,\r\n  f.distance_band,\r\n  f.distance_miles,\r\n  f.cancelled,\r\n  f.departed_flag,\r\n  f.completed_flag,\r\n  f.on_time_departure_flag,\r\n  f.on_time_arrival_flag,\r\n  f.dep_delay,\r\n  f.arr_delay,\r\n  f.air_time,\r\n  COALESCE(origin_c.betweenness_score, 0) AS origin_betweenness_score,\r\n  COALESCE(dest_c.betweenness_score, 0) AS dest_betweenness_score,\r\n  (\r\n    COALESCE(origin_c.betweenness_score, 0)\r\n    + COALESCE(dest_c.betweenness_score, 0)\r\n  ) / 2.0 AS avg_endpoint_betweenness_score\r\nFROM workspace.default.vw_dashboard_flights f\r\nLEFT JOIN workspace.default.gold_airport_betweenness_centrality origin_c\r\n  ON f.origin = origin_c.airport\r\nLEFT JOIN workspace.default.gold_airport_betweenness_centrality dest_c\r\n  ON f.dest = dest_c.airport",
+        "dimensions": [
+          {
+            "name": "fl_date",
+            "expr": "source.fl_date",
+            "displayName": "Fl Date"
+          },
+          {
+            "name": "week_start",
+            "expr": "source.week_start",
+            "displayName": "Week Start"
+          },
+          {
+            "name": "origin",
+            "expr": "source.origin",
+            "displayName": "Origin"
+          },
+          {
+            "name": "dest",
+            "expr": "source.dest",
+            "displayName": "Dest"
+          },
+          {
+            "name": "origin_city_name",
+            "expr": "source.origin_city_name",
+            "displayName": "Origin City Name"
+          },
+          {
+            "name": "dest_city_name",
+            "expr": "source.dest_city_name",
+            "displayName": "Dest City Name"
+          },
+          {
+            "name": "carrier",
+            "expr": "source.carrier",
+            "displayName": "Carrier"
+          },
+          {
+            "name": "distance_band",
+            "expr": "source.distance_band",
+            "displayName": "Distance Band"
+          },
+          {
+            "name": "distance_miles",
+            "expr": "source.distance_miles",
+            "displayName": "Distance Miles"
+          },
+          {
+            "name": "cancelled",
+            "expr": "source.cancelled",
+            "displayName": "Cancelled"
+          },
+          {
+            "name": "departed_flag",
+            "expr": "source.departed_flag",
+            "displayName": "Departed Flag"
+          },
+          {
+            "name": "completed_flag",
+            "expr": "source.completed_flag",
+            "displayName": "Completed Flag"
+          },
+          {
+            "name": "on_time_departure_flag",
+            "expr": "source.on_time_departure_flag",
+            "displayName": "On Time Departure Flag"
+          },
+          {
+            "name": "on_time_arrival_flag",
+            "expr": "source.on_time_arrival_flag",
+            "displayName": "On Time Arrival Flag"
+          },
+          {
+            "name": "dep_delay",
+            "expr": "source.dep_delay",
+            "displayName": "Dep Delay"
+          },
+          {
+            "name": "arr_delay",
+            "expr": "source.arr_delay",
+            "displayName": "Arr Delay"
+          },
+          {
+            "name": "air_time",
+            "expr": "source.air_time",
+            "displayName": "Air Time"
+          },
+          {
+            "name": "origin_betweenness_score",
+            "expr": "source.origin_betweenness_score",
+            "displayName": "Origin Betweenness Score"
+          },
+          {
+            "name": "dest_betweenness_score",
+            "expr": "source.dest_betweenness_score",
+            "displayName": "Dest Betweenness Score"
+          },
+          {
+            "name": "avg_endpoint_betweenness_score",
+            "expr": "source.avg_endpoint_betweenness_score",
+            "displayName": "Avg Endpoint Betweenness Score"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          },
+          {
+            "name": "unique_routes",
+            "expr": "COUNT(DISTINCT CONCAT(source.origin, ' -> ', source.dest))",
+            "displayName": "Unique Routes",
+            "comment": "Count of distinct origin-destination pairs"
+          },
+          {
+            "name": "cancelled_count",
+            "expr": "SUM(source.cancelled)",
+            "displayName": "Cancelled Flights"
+          },
+          {
+            "name": "cancellation_rate_pct",
+            "expr": "100.0 * SUM(source.cancelled) / COUNT(*)",
+            "displayName": "Cancellation Rate %",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          },
+          {
+            "name": "completed_count",
+            "expr": "SUM(source.completed_flag)",
+            "displayName": "Completed Flights"
+          },
+          {
+            "name": "on_time_arrival_count",
+            "expr": "SUM(source.on_time_arrival_flag)",
+            "displayName": "On-Time Arrivals"
+          },
+          {
+            "name": "avg_arrival_delay_min",
+            "expr": "AVG(CASE WHEN source.completed_flag = 1 THEN source.arr_delay END)",
+            "displayName": "Avg Arrival Delay Min",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          },
+          {
+            "name": "on_time_arrival_pct",
+            "expr": "CASE WHEN MEASURE(completed_count) > 0 THEN 100.0 * MEASURE(on_time_arrival_count) / MEASURE(completed_count) ELSE NULL END",
+            "displayName": "On-Time Arrival %",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          },
+          {
+            "name": "reliability_score",
+            "expr": "CASE WHEN MEASURE(completed_count) > 0 THEN MEASURE(on_time_arrival_pct) * (1 - (MEASURE(cancelled_count) / MEASURE(count))) ELSE NULL END",
+            "displayName": "Reliability Score",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          },
+          {
+            "name": "avg_endpoint_centrality",
+            "expr": "AVG(source.avg_endpoint_betweenness_score)",
+            "displayName": "Avg Endpoint Centrality",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 3.0
+              }
+            }
+          },
+          {
+            "name": "avg_distance_miles",
+            "expr": "AVG(source.distance_miles)",
+            "displayName": "Avg Distance Miles",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 0.0
+              }
+            }
+          },
+          {
+            "name": "origin_centrality_max",
+            "expr": "MAX(source.origin_betweenness_score)",
+            "displayName": "Origin Centrality",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 3.0
+              }
+            }
+          },
+          {
+            "name": "dest_centrality_max",
+            "expr": "MAX(source.dest_betweenness_score)",
+            "displayName": "Destination Centrality",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 3.0
+              }
+            }
+          },
+          {
+            "name": "origin_centrality_avg",
+            "expr": "AVG(source.origin_betweenness_score)",
+            "displayName": "Origin Centrality Avg",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 3.0
+              }
+            }
+          },
+          {
+            "name": "departed_count",
+            "expr": "SUM(source.departed_flag)",
+            "displayName": "Departed Flights"
+          },
+          {
+            "name": "on_time_departure_count",
+            "expr": "SUM(source.on_time_departure_flag)",
+            "displayName": "On-Time Departures"
+          },
+          {
+            "name": "origin_reliability_score",
+            "expr": "CASE WHEN MEASURE(departed_count) > 0 THEN (100.0 * MEASURE(on_time_departure_count) / MEASURE(departed_count)) * (1 - (MEASURE(cancelled_count) / MEASURE(count))) ELSE NULL END",
+            "displayName": "Origin Reliability Score",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          },
+          {
+            "name": "criticality_risk_index",
+            "expr": "CASE WHEN MEASURE(origin_reliability_score) IS NOT NULL THEN MEASURE(origin_centrality_avg) * (100 - MEASURE(origin_reliability_score)) / 100.0 ELSE NULL END",
+            "displayName": "Criticality Risk Index",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 4.0
+              }
+            }
+          },
+          {
+            "name": "total_centrality_exposure",
+            "expr": "SUM(source.avg_endpoint_betweenness_score)",
+            "displayName": "Total Centrality Exposure",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "21c8f07a",
+      "displayName": "Airport Operations Dashboard",
+      "layout": [
+        {
+          "widget": {
+            "name": "kpi_scheduled",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "measure(count)",
+                      "expression": "MEASURE(`count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Scheduled Departures"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(count)"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_operated",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "measure(departed_count)",
+                      "expression": "MEASURE(`departed_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Operated Departures"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(departed_count)"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_cancelled",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "measure(cancelled_count)",
+                      "expression": "MEASURE(`cancelled_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Cancelled Departures"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(cancelled_count)"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_cancellation_rate",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "measure(cancellation_rate_pct)",
+                      "expression": "MEASURE(`cancellation_rate_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Cancellation Rate %"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(cancellation_rate_pct)"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_avg_delay",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "measure(avg_dep_delay_min)",
+                      "expression": "MEASURE(`avg_dep_delay_min`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Avg Departure Delay Min"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(avg_dep_delay_min)"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_taxi_out",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "measure(avg_taxi_out_min)",
+                      "expression": "MEASURE(`avg_taxi_out_min`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Avg Taxi-Out Min"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(avg_taxi_out_min)"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 5,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_ontime_pct",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "measure(on_time_departure_pct)",
+                      "expression": "MEASURE(`on_time_departure_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "On-Time Departure %"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(on_time_departure_pct)"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 5,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "daily_trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "fl_date",
+                      "expression": "`fl_date`"
+                    },
+                    {
+                      "name": "measure(avg_dep_delay_min)",
+                      "expression": "MEASURE(`avg_dep_delay_min`)"
+                    },
+                    {
+                      "name": "measure(on_time_departure_pct)",
+                      "expression": "MEASURE(`on_time_departure_pct`)"
+                    },
+                    {
+                      "name": "measure(cancellation_rate_pct)",
+                      "expression": "MEASURE(`cancellation_rate_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "title": "Daily System Operations Trend"
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "fl_date",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fields": [
+                    {
+                      "fieldName": "measure(avg_dep_delay_min)"
+                    },
+                    {
+                      "fieldName": "measure(on_time_departure_pct)"
+                    },
+                    {
+                      "fieldName": "measure(cancellation_rate_pct)"
+                    }
+                  ],
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 8,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "cancellation_hotspots",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "origin",
+                      "expression": "`origin`"
+                    },
+                    {
+                      "name": "origin_city_name",
+                      "expression": "`origin_city_name`"
+                    },
+                    {
+                      "name": "origin_state_nm",
+                      "expression": "`origin_state_nm`"
+                    },
+                    {
+                      "name": "measure(count)",
+                      "expression": "MEASURE(`count`)"
+                    },
+                    {
+                      "name": "measure(cancelled_count)",
+                      "expression": "MEASURE(`cancelled_count`)"
+                    },
+                    {
+                      "name": "measure(cancellation_rate_pct)",
+                      "expression": "MEASURE(`cancellation_rate_pct`)"
+                    },
+                    {
+                      "name": "measure(avg_taxi_out_min)",
+                      "expression": "MEASURE(`avg_taxi_out_min`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Cancellation and Taxi-Out Hotspots"
+              },
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "origin"
+                  },
+                  {
+                    "fieldName": "origin_city_name"
+                  },
+                  {
+                    "fieldName": "origin_state_nm"
+                  },
+                  {
+                    "fieldName": "measure(count)"
+                  },
+                  {
+                    "fieldName": "measure(cancelled_count)"
+                  },
+                  {
+                    "fieldName": "measure(cancellation_rate_pct)"
+                  },
+                  {
+                    "fieldName": "measure(avg_taxi_out_min)"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 13,
+            "width": 12,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "carrier_performance",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "carrier",
+                      "expression": "`carrier`"
+                    },
+                    {
+                      "name": "measure(count)",
+                      "expression": "MEASURE(`count`)"
+                    },
+                    {
+                      "name": "measure(cancellation_rate_pct)",
+                      "expression": "MEASURE(`cancellation_rate_pct`)"
+                    },
+                    {
+                      "name": "measure(avg_dep_delay_min)",
+                      "expression": "MEASURE(`avg_dep_delay_min`)"
+                    },
+                    {
+                      "name": "measure(on_time_departure_pct)",
+                      "expression": "MEASURE(`on_time_departure_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Carrier Operational Performance"
+              },
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "carrier"
+                  },
+                  {
+                    "fieldName": "measure(count)"
+                  },
+                  {
+                    "fieldName": "measure(cancellation_rate_pct)"
+                  },
+                  {
+                    "fieldName": "measure(avg_dep_delay_min)"
+                  },
+                  {
+                    "fieldName": "measure(on_time_departure_pct)"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 18,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "distance_band_profile",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "measure(count)",
+                      "expression": "MEASURE(`count`)"
+                    },
+                    {
+                      "name": "measure(avg_distance_miles)",
+                      "expression": "MEASURE(`avg_distance_miles`)"
+                    },
+                    {
+                      "name": "measure(avg_dep_delay_min)",
+                      "expression": "MEASURE(`avg_dep_delay_min`)"
+                    },
+                    {
+                      "name": "measure(cancellation_rate_pct)",
+                      "expression": "MEASURE(`cancellation_rate_pct`)"
+                    },
+                    {
+                      "name": "distance_band",
+                      "expression": "`distance_band`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "title": "Distance Band Operations Profile"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fields": [
+                    {
+                      "fieldName": "measure(count)"
+                    },
+                    {
+                      "fieldName": "measure(avg_distance_miles)"
+                    },
+                    {
+                      "fieldName": "measure(avg_dep_delay_min)"
+                    },
+                    {
+                      "fieldName": "measure(cancellation_rate_pct)"
+                    }
+                  ],
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "distance_band",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 18,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "delay_leaderboard",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "measure(avg_dep_delay_min)",
+                      "expression": "MEASURE(`avg_dep_delay_min`)"
+                    },
+                    {
+                      "name": "origin_city_name",
+                      "expression": "`origin_city_name`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "title": "Delay Leaderboard by Airport"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "measure(avg_dep_delay_min)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "origin_city_name",
+                  "scale": {
+                    "type": "categorical",
+                    "categorySize": {
+                      "type": "number-of-categories",
+                      "number": 15
+                    },
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_date",
+            "queries": [
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_fl_date",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "fl_date",
+                      "expression": "`fl_date`"
+                    },
+                    {
+                      "name": "fl_date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_fl_date",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "fl_date",
+                      "expression": "`fl_date`"
+                    },
+                    {
+                      "name": "fl_date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Date Range"
+              },
+              "version": 2,
+              "selection": {
+                "defaultSelection": {
+                  "range": {
+                    "dataType": "DATE",
+                    "min": {
+                      "value": "2024-01-01"
+                    },
+                    "max": {
+                      "value": "2024-01-07"
+                    }
+                  }
+                }
+              },
+              "widgetType": "filter-date-range-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "fl_date",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_fl_date"
+                  },
+                  {
+                    "fieldName": "fl_date",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_fl_date"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_origin",
+            "queries": [
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_origin_city_name",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "origin_city_name",
+                      "expression": "`origin_city_name`"
+                    },
+                    {
+                      "name": "origin_city_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_origin_city_name",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "origin_city_name",
+                      "expression": "`origin_city_name`"
+                    },
+                    {
+                      "name": "origin_city_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Origin City"
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "origin_city_name",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_origin_city_name"
+                  },
+                  {
+                    "fieldName": "origin_city_name",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_origin_city_name"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_dest",
+            "queries": [
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_dest_city_name",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "dest_city_name",
+                      "expression": "`dest_city_name`"
+                    },
+                    {
+                      "name": "dest_city_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_dest_city_name",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "dest_city_name",
+                      "expression": "`dest_city_name`"
+                    },
+                    {
+                      "name": "dest_city_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Destination City"
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "dest_city_name",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_dest_city_name"
+                  },
+                  {
+                    "fieldName": "dest_city_name",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_dest_city_name"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 5,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_distance",
+            "queries": [
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_distance_band",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "distance_band",
+                      "expression": "`distance_band`"
+                    },
+                    {
+                      "name": "distance_band_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_distance_band",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "distance_band",
+                      "expression": "`distance_band`"
+                    },
+                    {
+                      "name": "distance_band_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Distance Band"
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "distance_band",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_distance_band"
+                  },
+                  {
+                    "fieldName": "distance_band",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_distance_band"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_carrier",
+            "queries": [
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_carrier",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "carrier",
+                      "expression": "`carrier`"
+                    },
+                    {
+                      "name": "carrier_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_carrier",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "carrier",
+                      "expression": "`carrier`"
+                    },
+                    {
+                      "name": "carrier_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Carrier"
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "carrier",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_carrier"
+                  },
+                  {
+                    "fieldName": "carrier",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_carrier"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "a902079b",
+      "displayName": "Network Planning Weekly Report",
+      "layout": [
+        {
+          "widget": {
+            "name": "carrier_reliability_scorecard",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "carrier",
+                      "expression": "`carrier`"
+                    },
+                    {
+                      "name": "measure(count)",
+                      "expression": "MEASURE(`count`)"
+                    },
+                    {
+                      "name": "measure(unique_routes)",
+                      "expression": "MEASURE(`unique_routes`)"
+                    },
+                    {
+                      "name": "measure(cancellation_rate_pct)",
+                      "expression": "MEASURE(`cancellation_rate_pct`)"
+                    },
+                    {
+                      "name": "measure(avg_arrival_delay_min)",
+                      "expression": "MEASURE(`avg_arrival_delay_min`)"
+                    },
+                    {
+                      "name": "measure(on_time_arrival_pct)",
+                      "expression": "MEASURE(`on_time_arrival_pct`)"
+                    },
+                    {
+                      "name": "measure(reliability_score)",
+                      "expression": "MEASURE(`reliability_score`)"
+                    },
+                    {
+                      "name": "measure(avg_endpoint_centrality)",
+                      "expression": "MEASURE(`avg_endpoint_centrality`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Carrier Reliability Scorecard"
+              },
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "carrier"
+                  },
+                  {
+                    "fieldName": "measure(count)"
+                  },
+                  {
+                    "fieldName": "measure(unique_routes)"
+                  },
+                  {
+                    "fieldName": "measure(cancellation_rate_pct)"
+                  },
+                  {
+                    "fieldName": "measure(avg_arrival_delay_min)"
+                  },
+                  {
+                    "fieldName": "measure(on_time_arrival_pct)"
+                  },
+                  {
+                    "fieldName": "measure(reliability_score)"
+                  },
+                  {
+                    "fieldName": "measure(avg_endpoint_centrality)"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 12,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "weekly_reliability_trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "week_start",
+                      "expression": "`week_start`"
+                    },
+                    {
+                      "name": "measure(count)",
+                      "expression": "MEASURE(`count`)"
+                    },
+                    {
+                      "name": "measure(cancellation_rate_pct)",
+                      "expression": "MEASURE(`cancellation_rate_pct`)"
+                    },
+                    {
+                      "name": "measure(avg_arrival_delay_min)",
+                      "expression": "MEASURE(`avg_arrival_delay_min`)"
+                    },
+                    {
+                      "name": "measure(on_time_arrival_pct)",
+                      "expression": "MEASURE(`on_time_arrival_pct`)"
+                    },
+                    {
+                      "name": "measure(reliability_score)",
+                      "expression": "MEASURE(`reliability_score`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "title": "Weekly Reliability Trend"
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "week_start",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fields": [
+                    {
+                      "fieldName": "measure(count)"
+                    },
+                    {
+                      "fieldName": "measure(cancellation_rate_pct)"
+                    },
+                    {
+                      "fieldName": "measure(avg_arrival_delay_min)"
+                    },
+                    {
+                      "fieldName": "measure(on_time_arrival_pct)"
+                    },
+                    {
+                      "fieldName": "measure(reliability_score)"
+                    }
+                  ],
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 7,
+            "width": 12,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "worst_routes_by_reliability",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "origin",
+                      "expression": "`origin`"
+                    },
+                    {
+                      "name": "dest",
+                      "expression": "`dest`"
+                    },
+                    {
+                      "name": "origin_city_name",
+                      "expression": "`origin_city_name`"
+                    },
+                    {
+                      "name": "dest_city_name",
+                      "expression": "`dest_city_name`"
+                    },
+                    {
+                      "name": "carrier",
+                      "expression": "`carrier`"
+                    },
+                    {
+                      "name": "measure(count)",
+                      "expression": "MEASURE(`count`)"
+                    },
+                    {
+                      "name": "measure(avg_distance_miles)",
+                      "expression": "MEASURE(`avg_distance_miles`)"
+                    },
+                    {
+                      "name": "measure(cancellation_rate_pct)",
+                      "expression": "MEASURE(`cancellation_rate_pct`)"
+                    },
+                    {
+                      "name": "measure(avg_arrival_delay_min)",
+                      "expression": "MEASURE(`avg_arrival_delay_min`)"
+                    },
+                    {
+                      "name": "measure(on_time_arrival_pct)",
+                      "expression": "MEASURE(`on_time_arrival_pct`)"
+                    },
+                    {
+                      "name": "measure(reliability_score)",
+                      "expression": "MEASURE(`reliability_score`)"
+                    },
+                    {
+                      "name": "measure(origin_centrality_max)",
+                      "expression": "MEASURE(`origin_centrality_max`)"
+                    },
+                    {
+                      "name": "measure(dest_centrality_max)",
+                      "expression": "MEASURE(`dest_centrality_max`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Worst Routes by Reliability"
+              },
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "origin"
+                  },
+                  {
+                    "fieldName": "dest"
+                  },
+                  {
+                    "fieldName": "origin_city_name"
+                  },
+                  {
+                    "fieldName": "dest_city_name"
+                  },
+                  {
+                    "fieldName": "carrier"
+                  },
+                  {
+                    "fieldName": "measure(count)"
+                  },
+                  {
+                    "fieldName": "measure(avg_distance_miles)"
+                  },
+                  {
+                    "fieldName": "measure(cancellation_rate_pct)"
+                  },
+                  {
+                    "fieldName": "measure(avg_arrival_delay_min)"
+                  },
+                  {
+                    "fieldName": "measure(on_time_arrival_pct)"
+                  },
+                  {
+                    "fieldName": "measure(reliability_score)"
+                  },
+                  {
+                    "fieldName": "measure(origin_centrality_max)"
+                  },
+                  {
+                    "fieldName": "measure(dest_centrality_max)"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 12,
+            "width": 12,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "centrality_exposure_by_carrier",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "measure(total_centrality_exposure)",
+                      "expression": "MEASURE(`total_centrality_exposure`)"
+                    },
+                    {
+                      "name": "measure(avg_endpoint_centrality)",
+                      "expression": "MEASURE(`avg_endpoint_centrality`)"
+                    },
+                    {
+                      "name": "measure(count)",
+                      "expression": "MEASURE(`count`)"
+                    },
+                    {
+                      "name": "carrier",
+                      "expression": "`carrier`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "title": "Centrality Exposure by Carrier"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fields": [
+                    {
+                      "fieldName": "measure(total_centrality_exposure)"
+                    },
+                    {
+                      "fieldName": "measure(avg_endpoint_centrality)"
+                    },
+                    {
+                      "fieldName": "measure(count)"
+                    }
+                  ],
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "carrier",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 17,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "distance_band_weekly_reliability",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "distance_band",
+                      "expression": "`distance_band`"
+                    },
+                    {
+                      "name": "week_start",
+                      "expression": "`week_start`"
+                    },
+                    {
+                      "name": "measure(count)",
+                      "expression": "MEASURE(`count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Distance Band Weekly Reliability"
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "week_start",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(count)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "distance_band",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 22,
+            "width": 12,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "central_airport_reliability_risk",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "measure(criticality_risk_index)",
+                      "expression": "MEASURE(`criticality_risk_index`)"
+                    },
+                    {
+                      "name": "measure(count)",
+                      "expression": "MEASURE(`count`)"
+                    },
+                    {
+                      "name": "measure(origin_centrality_avg)",
+                      "expression": "MEASURE(`origin_centrality_avg`)"
+                    },
+                    {
+                      "name": "measure(origin_reliability_score)",
+                      "expression": "MEASURE(`origin_reliability_score`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "title": "Central Airport Reliability Risk"
+              },
+              "widgetType": "scatter",
+              "encodings": {
+                "x": {
+                  "fieldName": "measure(origin_centrality_avg)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(origin_reliability_score)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "measure(criticality_risk_index)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "size": {
+                  "fieldName": "measure(count)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 17,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_date",
+            "queries": [
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_fl_date",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "fl_date",
+                      "expression": "`fl_date`"
+                    },
+                    {
+                      "name": "fl_date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_fl_date",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "fl_date",
+                      "expression": "`fl_date`"
+                    },
+                    {
+                      "name": "fl_date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Date Range"
+              },
+              "version": 2,
+              "selection": {
+                "defaultSelection": {
+                  "range": {
+                    "dataType": "DATE",
+                    "min": {
+                      "value": "2024-01-01"
+                    },
+                    "max": {
+                      "value": "2024-01-07"
+                    }
+                  }
+                }
+              },
+              "widgetType": "filter-date-range-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "fl_date",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_fl_date"
+                  },
+                  {
+                    "fieldName": "fl_date",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_fl_date"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_origin",
+            "queries": [
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_origin_city_name",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "origin_city_name",
+                      "expression": "`origin_city_name`"
+                    },
+                    {
+                      "name": "origin_city_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_origin_city_name",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "origin_city_name",
+                      "expression": "`origin_city_name`"
+                    },
+                    {
+                      "name": "origin_city_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Origin City"
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "origin_city_name",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_origin_city_name"
+                  },
+                  {
+                    "fieldName": "origin_city_name",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_origin_city_name"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_dest",
+            "queries": [
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_dest_city_name",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "dest_city_name",
+                      "expression": "`dest_city_name`"
+                    },
+                    {
+                      "name": "dest_city_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_dest_city_name",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "dest_city_name",
+                      "expression": "`dest_city_name`"
+                    },
+                    {
+                      "name": "dest_city_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Destination City"
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "dest_city_name",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_dest_city_name"
+                  },
+                  {
+                    "fieldName": "dest_city_name",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_dest_city_name"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 5,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_distance",
+            "queries": [
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_distance_band",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "distance_band",
+                      "expression": "`distance_band`"
+                    },
+                    {
+                      "name": "distance_band_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_distance_band",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "distance_band",
+                      "expression": "`distance_band`"
+                    },
+                    {
+                      "name": "distance_band_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Distance Band"
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "distance_band",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_distance_band"
+                  },
+                  {
+                    "fieldName": "distance_band",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_distance_band"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_carrier",
+            "queries": [
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_carrier",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "carrier",
+                      "expression": "`carrier`"
+                    },
+                    {
+                      "name": "carrier_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_carrier",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "carrier",
+                      "expression": "`carrier`"
+                    },
+                    {
+                      "name": "carrier_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Carrier"
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "carrier",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_carrier"
+                  },
+                  {
+                    "fieldName": "carrier",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_carrier"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "d22337de",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "date",
+            "queries": [
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_fl_date",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "fl_date",
+                      "expression": "`fl_date`"
+                    },
+                    {
+                      "name": "fl_date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_fl_date",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "fl_date",
+                      "expression": "`fl_date`"
+                    },
+                    {
+                      "name": "fl_date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Date Range (7 Days)"
+              },
+              "version": 2,
+              "selection": {
+                "defaultSelection": {
+                  "range": {
+                    "dataType": "DATE",
+                    "min": {
+                      "value": "2024-01-01"
+                    },
+                    "max": {
+                      "value": "2024-01-07"
+                    }
+                  }
+                }
+              },
+              "widgetType": "filter-date-range-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "fl_date",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_fl_date"
+                  },
+                  {
+                    "fieldName": "fl_date",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_fl_date"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "origin-city-name",
+            "queries": [
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_origin_city_name",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "origin_city_name",
+                      "expression": "`origin_city_name`"
+                    },
+                    {
+                      "name": "origin_city_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_origin_city_name",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "origin_city_name",
+                      "expression": "`origin_city_name`"
+                    },
+                    {
+                      "name": "origin_city_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Origin City Name"
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "origin_city_name",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_origin_city_name"
+                  },
+                  {
+                    "fieldName": "origin_city_name",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_origin_city_name"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "destination-city-name",
+            "queries": [
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_dest_city_name",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "dest_city_name",
+                      "expression": "`dest_city_name`"
+                    },
+                    {
+                      "name": "dest_city_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_dest_city_name",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "dest_city_name",
+                      "expression": "`dest_city_name`"
+                    },
+                    {
+                      "name": "dest_city_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Destination City Name"
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "dest_city_name",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_dest_city_name"
+                  },
+                  {
+                    "fieldName": "dest_city_name",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_dest_city_name"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "distance-band",
+            "queries": [
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_distance_band",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "distance_band",
+                      "expression": "`distance_band`"
+                    },
+                    {
+                      "name": "distance_band_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_distance_band",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "distance_band",
+                      "expression": "`distance_band`"
+                    },
+                    {
+                      "name": "distance_band_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Distance Band"
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "distance_band",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_distance_band"
+                  },
+                  {
+                    "fieldName": "distance_band",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_distance_band"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "carrier",
+            "queries": [
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_carrier",
+                "query": {
+                  "datasetName": "f95993a2",
+                  "fields": [
+                    {
+                      "name": "carrier",
+                      "expression": "`carrier`"
+                    },
+                    {
+                      "name": "carrier_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_carrier",
+                "query": {
+                  "datasetName": "c794b067",
+                  "fields": [
+                    {
+                      "name": "carrier",
+                      "expression": "`carrier`"
+                    },
+                    {
+                      "name": "carrier_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Carrier"
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "carrier",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15073376c1025a4eced8df9915cb6_carrier"
+                  },
+                  {
+                    "fieldName": "carrier",
+                    "queryName": "dashboards/01f1507265561ab9b03cbfded5363a3b/datasets/01f15075bc341a7b9bfadf3f4668b018_carrier"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 1,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}

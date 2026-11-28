@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Flight Delay Intelligence Pipeline">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1d33"/>
+      <stop offset="1" stop-color="#14365c"/>
+    </linearGradient>
+    <linearGradient id="route" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5fb3ff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#5fb3ff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffb347" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="300" fill="url(#sky)"/>
+
+  <!-- faint grid -->
+  <g stroke="#ffffff" stroke-opacity="0.05">
+    <path d="M0 60H1200M0 120H1200M0 180H1200M0 240H1200"/>
+    <path d="M150 0V300M300 0V300M450 0V300M600 0V300M750 0V300M900 0V300M1050 0V300"/>
+  </g>
+
+  <!-- flight route arc with airports -->
+  <path d="M880 260 Q 1000 60 1150 50" fill="none" stroke="url(#route)" stroke-width="2.5" stroke-dasharray="8 7"/>
+  <circle cx="880" cy="260" r="6" fill="#5fb3ff"/>
+  <circle cx="1150" cy="50" r="6" fill="#ffb347"/>
+  <!-- plane -->
+  <g transform="translate(1008 108) rotate(-38)" fill="#ffffff">
+    <path d="M-22 -3 L14 -3 Q22 0 14 3 L-22 3 Z"/>
+    <path d="M-2 -3 L-12 -20 L-6 -20 L8 -3 Z"/>
+    <path d="M-2 3 L-12 20 L-6 20 L8 3 Z"/>
+    <path d="M-20 -3 L-25 -11 L-21 -11 L-14 -3 Z"/>
+    <path d="M-20 3 L-25 11 L-21 11 L-14 3 Z"/>
+  </g>
+
+  <!-- title -->
+  <text x="80" y="118" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" fill="#ffffff">Flight Delay Intelligence Pipeline</text>
+  <text x="82" y="158" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#b9cde4">Medallion data pipeline on Databricks · US domestic flights 2024</text>
+
+  <!-- medallion layers -->
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" text-anchor="middle">
+    <rect x="82" y="196" width="120" height="38" rx="19" fill="#c9895b"/>
+    <text x="142" y="221" fill="#2b1a0e">Bronze</text>
+    <text x="224" y="221" fill="#7f9bbb">→</text>
+    <rect x="246" y="196" width="120" height="38" rx="19" fill="#c3ccd6"/>
+    <text x="306" y="221" fill="#1c2733">Silver</text>
+    <text x="388" y="221" fill="#7f9bbb">→</text>
+    <rect x="410" y="196" width="120" height="38" rx="19" fill="#e8bd4a"/>
+    <text x="470" y="221" fill="#3a2a00">Gold</text>
+    <text x="552" y="221" fill="#7f9bbb">→</text>
+    <rect x="574" y="196" width="200" height="38" rx="19" fill="none" stroke="#5fb3ff" stroke-width="2"/>
+    <text x="674" y="221" fill="#d6e8ff">Dashboards · Genie</text>
+  </g>
+</svg>
